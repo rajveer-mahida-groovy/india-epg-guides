@@ -17,11 +17,11 @@ Guides are generated twice daily from a private fetcher repo and published here.
 ## Raw URLs
 
 ```
-https://raw.githubusercontent.com/rajveer-mahida-groovy/india-epg-guides/main/guides/jiotv.com.xml.gz
-https://raw.githubusercontent.com/rajveer-mahida-groovy/india-epg-guides/main/guides/tataplay.com.xml.gz
-https://raw.githubusercontent.com/rajveer-mahida-groovy/india-epg-guides/main/guides/airtelxstream.in.xml.gz
-https://raw.githubusercontent.com/rajveer-mahida-groovy/india-epg-guides/main/guides/dishtv.in.xml.gz
-https://raw.githubusercontent.com/rajveer-mahida-groovy/india-epg-guides/main/guides/zee5.com.xml.gz
+https://raw.githubusercontent.com/DebugDyno/india-epg-guides/main/guides/jiotv.com.xml.gz
+https://raw.githubusercontent.com/DebugDyno/india-epg-guides/main/guides/tataplay.com.xml.gz
+https://raw.githubusercontent.com/DebugDyno/india-epg-guides/main/guides/airtelxstream.in.xml.gz
+https://raw.githubusercontent.com/DebugDyno/india-epg-guides/main/guides/dishtv.in.xml.gz
+https://raw.githubusercontent.com/DebugDyno/india-epg-guides/main/guides/zee5.com.xml.gz
 ```
 
 ## Schedule
