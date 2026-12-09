@@ -1,0 +1,61 @@
+name: mirror-from-upstream
+
+# Keeps this public DebugDyno guides repo in sync with the upstream publisher.
+# Safe to no-op when running on the upstream repo itself.
+
+on:
+  schedule:
+    - cron: '15 0,12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Mirror guides from upstream
+        env:
+          UPSTREAM: https://raw.githubusercontent.com/rajveer-mahida-groovy/india-epg-guides/main/guides
+        run: |
+          set -euo pipefail
+          mkdir -p guides
+          files=(
+            jiotv.com.xml
+            jiotv.com.xml.gz
+            tataplay.com.xml
+            tataplay.com.xml.gz
+            airtelxstream.in.xml
+            airtelxstream.in.xml.gz
+            dishtv.in.xml
+            dishtv.in.xml.gz
+            zee5.com.xml
+            zee5.com.xml.gz
+          )
+          for f in "${files[@]}"; do
+            code=$(curl -sS -o "guides/$f.part" -w '%{http_code}' "$UPSTREAM/$f" || true)
+            if [ "$code" = "200" ] && [ -s "guides/$f.part" ]; then
+              mv "guides/$f.part" "guides/$f"
+              echo "mirrored $f"
+            else
+              rm -f "guides/$f.part"
+              echo "skip $f (HTTP ${code:-err})"
+            fi
+          done
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "india-epg-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add guides || true
+          if git diff --cached --quiet; then
+            echo "No guide changes"
+            exit 0
+          fi
+          git commit -m "[bot] mirror indian epg guides"
+          git push origin HEAD:main
